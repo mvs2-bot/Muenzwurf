@@ -7,7 +7,7 @@ Die Seite wirft eine Münze beliebig oft und zeigt das Ergebnis einzeln und gesa
 
 - **Sofort startklar:** Optionen und Anzahl der Würfe werden gespeichert, beim nächsten Öffnen ist alles vorausgefüllt
 - **Echter Zufall:** jeder Wurf über `crypto.getRandomValues` (kryptografischer Zufall, exakt 50/50)
-- **Spannung:** zufällige Wartezeit von 3–5 Sekunden mit Münz-Animation und Live-Spielstand
+- **Spannung:** zufällige Wartezeit von 3–5 Sekunden mit Münz-Animation und Live-Spielstand – Tippen überspringt (auch beim Glücksrad und „Wer zahlt?“); bei „Bewegung reduzieren“ geht es ohne lange Animation
 - **Ergebnis-Pop-over:** Gewinner, Balken mit Prozenten und alle Einzelwürfe
 - **Anpassbar:** eigene Namen, 1–999 Würfe (Schnellwahl 1/3/11/21/51), Seiten tauschen
 - **Mehr als zwei Optionen:** bis zu 6 Optionen (A–F); jeder Wurf wählt zufällig eine davon
@@ -67,6 +67,8 @@ Die Anker (z. B. `…/#rad`) funktionieren auch als eigene Verknüpfung; install
 Apple-Designsprache wie die übrigen Apps (Vorbild „Zuhause“): Systemschrift, 12–22 px (Basis 14 px),
 weiße Karten auf `#f2f2f7`, im Dunkeln dunkelgraue Karten (`#1c1c1e`) auf Schwarz, Linien-Symbole als SVG-Sprite im `body` statt Emojis.
 Akzent ist Türkis (`#007a87` hell, `#40c8e0` dunkel); die Optionen A–F nutzen Apples kontrastsichere Systemfarben (`--c0` … `--c5`).
+Jede Schaltfläche reagiert sofort beim Antippen, Tippflächen sind mindestens 44 px groß, Kopieren bestätigt mit Puls und Häkchen,
+Dialoge blenden weich ein und aus.
 Screenshots liegen in `docs/`.
 
 ## Hosting
