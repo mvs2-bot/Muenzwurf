@@ -385,12 +385,59 @@
   }
   .update-toast[hidden] { display: none; }
 
+
+  /* ---------- UX-Feinschliff ---------- */
+  /* Tipp-Feedback: jede Schaltfläche reagiert sofort sichtbar (iOS braucht dafür einen touchstart-Listener, siehe Skript) */
+  .btn, .chip, .small-btn, .icon-btn, .rm, .link-btn, .hist-item, .land-item, a.mini-item, .wheel-hub {
+    transition: transform .1s, opacity .1s, background .15s, color .2s;
+  }
+  .btn:active, .chip:active, .small-btn:not(:disabled):active, .icon-btn:active, .rm:active, .link-btn:active { transform: scale(.94); opacity: .8; }
+  .hist-item:active { transform: scale(.98); }
+  .land-item:active, a.mini-item:active { background: var(--hover); }
+  .wheel-hub:active { transform: translate(-50%, -50%) scale(.92); }
+
+  /* Tippflächen mind. 44 px, ohne die Optik zu ändern (unsichtbare Trefferfläche) */
+  .icon-btn, .rm, .chip, .small-btn, .link-btn { position: relative; }
+  .icon-btn::after, .rm::after, .chip::after, .small-btn::after, .link-btn::after { content: ""; position: absolute; }
+  .icon-btn::after { inset: -4px; border-radius: 50%; }
+  .rm::after { inset: -5px -6px; }
+  .chip::after { inset: -6px -3px; }
+  .small-btn::after { inset: -6px -6px; }
+  .link-btn::after { inset: -10px -8px; }
+  .chip-row, .count-row { gap: 8px; }
+
+  /* Bestätigung: kurzer Puls + Symbol überblenden (Kopieren → Häkchen, Mond ↔ Sonne) */
+  .swap-ic { display: inline-grid; flex: none; width: 1.25em; height: 1.25em; vertical-align: -.25em; }
+  .btn .swap-ic { width: 18px; height: 18px; }
+  .icon-btn .swap-ic { width: 19px; height: 19px; }
+  .swap-ic > .ic { grid-area: 1 / 1; width: 100% !important; height: 100% !important; transition: opacity .22s, transform .22s, filter .22s; }
+  .swap-ic > .ic:last-child, .swap-ic.on > .ic:first-child, .ok .swap-ic > .ic:first-child { opacity: 0; transform: scale(.5) rotate(-30deg); filter: blur(4px); }
+  .swap-ic.on > .ic:last-child, .ok .swap-ic > .ic:last-child { opacity: 1; transform: none; filter: none; }
+  .btn.ok { animation: confirm .34s cubic-bezier(.2, 1.4, .4, 1); color: var(--c4) !important; }
+  @keyframes confirm { 40% { transform: scale(1.06); } }
+
+  /* Überspringen-Hinweis im Wurf-Pop-Over */
+  .skip-hint { font-size: 12px; color: var(--mute); margin-top: 10px; }
+
+  /* Dialoge weich ein- und ausblenden */
+  dialog { opacity: 0; transition: opacity .22s ease; }
+  dialog[open] { opacity: 1; }
+  dialog::backdrop { opacity: 0; transition: opacity .22s ease; }
+  dialog[open]::backdrop { opacity: 1; }
+  @starting-style { dialog[open], dialog[open]::backdrop { opacity: 0; } }
+  @supports (overlay: auto) {
+    dialog, dialog::backdrop { transition: opacity .22s ease, overlay .22s allow-discrete, display .22s allow-discrete; }
+    dialog:not([open]) .pop { transform: scale(.96); transition: transform .22s ease; }
+  }
+
   @media (min-width: 700px) {
     main { padding-top: 14px; }
     .tool-grid { grid-template-columns: repeat(6, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .coin.spinning { animation-duration: 2.4s; }
+    .coin.spinning, .spinning + .shadow { animation: none; }
+    .swap-ic > .ic { filter: none !important; transform: none !important; }
+    .btn.ok { animation: none; }
     .confetti { display: none; }
     .die.rolling { animation: none; }
   }
@@ -422,6 +469,7 @@
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3.5M8 20.5h8M9.5 17.5h5"/></symbol>
   <symbol id="i-equal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h8"/></symbol>
   <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8L12 3.5zM18.5 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path d="M4.5 6.5l6 5.5-6 5.5M12.5 6.5l6 5.5-6 5.5"/></symbol>
 </svg>
 
 <header>
@@ -539,7 +587,7 @@
   </div>
   <section class="team-grid" id="teamOut"></section>
   <div class="team-actions" id="teamActions" hidden>
-    <button class="btn" id="teamCopy"><svg class="ic"><use href="#i-copy"/></svg> Kopieren</button>
+    <button class="btn" id="teamCopy"><span class="swap-ic"><svg class="ic"><use href="#i-copy"/></svg><svg class="ic"><use href="#i-check"/></svg></span> <span class="bt">Kopieren</span></button>
     <button class="btn" id="teamShare" hidden><svg class="ic"><use href="#i-share"/></svg> Teilen</button>
   </div>
 </main>
@@ -606,6 +654,7 @@
     <div class="live" id="live"></div>
     <div class="progress"><div id="progBar"></div></div>
     <div class="progress-txt" id="progTxt"></div>
+    <div class="skip-hint">Tippen zum Überspringen</div>
   </div>
 </dialog>
 
@@ -667,19 +716,47 @@
   }
   const randomPicks = (n, k) => Array.from({ length: n }, () => randomInt(k));
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // iOS zeigt :active (Tipp-Feedback) nur, wenn ein touchstart-Listener existiert
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
+  // Animation per Tipp überspringen: wait(ms) endet nach ms oder beim ersten Tipp auf eines der Elemente
+  function skipper(...els) {
+    let done; const hit = new Promise(r => { done = r; });
+    const api = { skipped: false, wait: ms => Promise.race([sleep(ms), hit]), off: () => els.forEach(el => el.removeEventListener('pointerdown', on)) };
+    const on = () => { api.skipped = true; api.off(); done(); };
+    els.forEach(el => el.addEventListener('pointerdown', on));
+    return api;
+  }
+
+  // Zweiteiliges Symbol, das weich überblendet (erstes ↔ zweites)
+  const swapIco = (a, b) => `<span class="swap-ic">${ico(a)}${ico(b)}</span>`;
+  // Kurzer Bestätigungs-Puls; Text in .bt wechselt und kehrt nach 1,6 s zurück
+  function confirmBtn(btn, text) {
+    const t = btn.querySelector('.bt');
+    if (t) { if (!btn.dataset.txt) btn.dataset.txt = t.textContent; t.textContent = text; }
+    btn.classList.remove('ok'); void btn.offsetWidth; btn.classList.add('ok');
+    clearTimeout(btn._ok);
+    btn._ok = setTimeout(() => { btn.classList.remove('ok'); if (t) t.textContent = btn.dataset.txt; }, 1600);
+  }
+  function failBtn(btn) {
+    const t = btn.querySelector('.bt'); if (!t) return;
+    if (!btn.dataset.txt) btn.dataset.txt = t.textContent;
+    t.textContent = 'Kopieren nicht möglich';
+    clearTimeout(btn._ok); btn._ok = setTimeout(() => { t.textContent = btn.dataset.txt; }, 1600);
+  }
 
   /* ---------- Teilen (Teilen-Menü des Handys, sonst Zwischenablage) ---------- */
   const canShare = !!navigator.share;
-  const SHARE_LABEL = canShare ? ico('share') + ' Ergebnis teilen' : ico('copy') + ' Ergebnis kopieren';
+  const SHARE_LABEL = canShare ? ico('share') + ' <span class="bt">Ergebnis teilen</span>'
+    : swapIco('copy', 'check') + ' <span class="bt">Ergebnis kopieren</span>';
   async function shareText(text, btn) {
     if (canShare) {
       try { await navigator.share({ text }); } catch (e) { /* abgebrochen */ }
       return;
     }
-    const label = btn.innerHTML;
-    try { await navigator.clipboard.writeText(text); btn.innerHTML = ico('check') + ' Kopiert'; }
-    catch (e) { btn.textContent = 'Kopieren nicht möglich'; }
-    setTimeout(() => { btn.innerHTML = label; }, 1600);
+    try { await navigator.clipboard.writeText(text); confirmBtn(btn, 'Kopiert'); }
+    catch (e) { failBtn(btn); }
   }
 
   /* ---------- Hilfsfunktionen Ergebnis ---------- */
@@ -766,7 +843,7 @@
   /* ---------- Hell / Dunkel ---------- */
   const isDark = () => document.documentElement.dataset.theme === 'dark';
   function themeIcon() {
-    $('#themeBtn').innerHTML = ico(isDark() ? 'sun' : 'moon');
+    $('#themeBtn .swap-ic').classList.toggle('on', isDark());
     document.querySelector('meta[name=theme-color]').content = isDark() ? '#000000' : '#f2f2f7';
   }
   $('#themeBtn').addEventListener('click', () => {
@@ -774,6 +851,7 @@
     if (t === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
     LS.set('mw.theme', t); themeIcon();
   });
+  $('#themeBtn').innerHTML = swapIco('moon', 'sun');
   themeIcon();
 
   /* ---------- Wurf ---------- */
@@ -795,7 +873,7 @@
     setCount(n);
 
     const picks = randomPicks(n, k);
-    const delay = 3000 + randomInt(2001); // zufällig 3,000–5,000 s
+    const delay = reduceMotion() ? 600 : 3000 + randomInt(2001); // zufällig 3,000–5,000 s (Bewegung reduziert: kurz)
     const counts = tally(picks, k), lead = leaders(counts);
     const winner = lead.length === 1 ? lead[0] : -1;
 
@@ -835,7 +913,8 @@
     };
     raf = requestAnimationFrame(tick);
 
-    await sleep(delay);
+    const skip = skipper(throwDlg);
+    await skip.wait(delay); skip.off();
     cancelAnimationFrame(raf); tick(start + delay);
     clearInterval(faceTimer);
 
@@ -849,7 +928,7 @@
       else setFace('F', -1, lead.map(i => nm[i]).join(' = '));
       coin.style.transform = 'rotateX(1800deg)';
     }
-    await sleep(800);
+    await sleep(skip.skipped || reduceMotion() ? 300 : 800);
     throwDlg.close();
 
     const entry = { ts: Date.now(), opts: nm, n, counts, t: picks.join('') };
@@ -1187,12 +1266,25 @@
     const nm = wheelList.names(), n = nm.length, seg = 360 / n;
     const win = randomInt(n);
     const target = (win + (100 + randomInt(801)) / 1000) * seg; // irgendwo im Gewinnerfeld, nicht auf der Kante
-    const dur = 4000 + randomInt(1501);
-    wheelRot += 360 * (5 + randomInt(3)) + ((((-target - wheelRot) % 360) + 360) % 360);
+    const calm = reduceMotion(), dur = calm ? 700 : 4000 + randomInt(1501);
+    wheelRot += 360 * (calm ? 0 : 5 + randomInt(3)) + ((((-target - wheelRot) % 360) + 360) % 360);
     wheelList.lock(true);
     wheel.style.transition = `transform ${dur}ms cubic-bezier(.12,.7,.15,1)`;
     wheel.style.transform = `rotate(${wheelRot}deg)`;
-    await sleep(dur + 250);
+    const go = $('#wheelGo'), goLabel = go.innerHTML;
+    go.innerHTML = ico('forward') + ' Überspringen';
+    const skip = skipper($('.wheel-wrap'), go);
+    await skip.wait(dur + 250); skip.off();
+    if (skip.skipped) { // aus der aktuellen Lage kurz ins Gewinnerfeld auslaufen
+      const m = getComputedStyle(wheel).transform;
+      let cur = 0;
+      if (m && m !== 'none') { const [a, b] = m.slice(m.indexOf('(') + 1, -1).split(',').map(Number); cur = Math.atan2(b, a) * 180 / Math.PI; }
+      cur = wheelRot - ((((wheelRot - cur) % 360) + 360) % 360);
+      wheel.style.transition = 'none'; wheel.style.transform = `rotate(${cur}deg)`; void wheel.getBoundingClientRect();
+      wheel.style.transition = 'transform .45s cubic-bezier(.2,.8,.2,1)'; wheel.style.transform = `rotate(${wheelRot}deg)`;
+      await sleep(600);
+    }
+    go.innerHTML = goLabel;
     wheelList.lock(false); wheelBusy = false;
     if (view !== 'rad') return;
     showToolResult({
@@ -1222,12 +1314,17 @@
     }
     seq.push(loser);
     payList.lock(true);
-    for (let k = 0; k < seq.length; k++) {
+    const go = $('#payGo'), goLabel = go.innerHTML, calm = reduceMotion();
+    go.innerHTML = ico('forward') + ' Überspringen';
+    const skip = skipper(go.closest('.card'));
+    for (let k = calm ? seq.length - 1 : 0; k < seq.length && !skip.skipped; k++) {
       payHot(seq[k]);
       if (navigator.vibrate) navigator.vibrate(8);
-      await sleep(55 + Math.pow(k / seq.length, 2.2) * 420);
+      await skip.wait(55 + Math.pow(k / seq.length, 2.2) * 420);
     }
-    await sleep(500);
+    skip.off(); payHot(loser);
+    await sleep(skip.skipped ? 350 : 500);
+    go.innerHTML = goLabel;
     payList.lock(false); payBusy = false;
     if (view !== 'zahlt') return;
     showToolResult({
@@ -1292,9 +1389,8 @@
   $('#teamCopy').addEventListener('click', async () => {
     if (!teams.last) return;
     const b = $('#teamCopy');
-    try { await navigator.clipboard.writeText(teamText()); b.innerHTML = ico('check') + ' Kopiert'; }
-    catch (e) { b.textContent = 'Kopieren nicht möglich'; }
-    setTimeout(() => { b.innerHTML = ico('copy') + ' Kopieren'; }, 1600);
+    try { await navigator.clipboard.writeText(teamText()); confirmBtn(b, 'Kopiert'); }
+    catch (e) { failBtn(b); }
   });
   $('#teamShare').hidden = !canShare;
   $('#teamShare').addEventListener('click', e => { if (teams.last) shareText('👥 Teams\n' + teamText(), e.currentTarget); });
