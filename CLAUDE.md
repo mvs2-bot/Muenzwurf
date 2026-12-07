@@ -56,7 +56,8 @@ In diesem Repo derzeit **keine** Supabase-Anbindung und kein Dashboard (reine Cl
 Kommt eine DB dazu: Migrationen unter `supabase/migrations/` ablegen, nur den
 öffentlichen anon/publishable Key im Client, RLS aktiv, diese Datei ergänzen.
 
-## Prüfen vor dem PR (keine Test-Suite vorhanden)
+## Prüfen vor dem Push (keine Test-Suite vorhanden)
+- **Git: immer direkt auf `main`** (vorher `git pull --rebase`), keine Feature-Branches, keine Pull Requests, nie Force-Push. Hängt Code von einer noch nicht eingespielten Migration ab: erst nach Stefans „eingespielt“ pushen.
 - JS-Syntax: Skript aus `index.html` extrahieren und `node --check`; `sw.js` ebenso.
 - JSON gültig (`manifest.json`); alle referenzierten Dateien/IDs/Sprite-Symbole existieren.
 - Im Browser (Playwright) hell + dunkel, Handy-Breite, jedes `#werkzeug` einmal öffnen, Konsole fehlerfrei.
@@ -65,7 +66,7 @@ Kommt eine DB dazu: Migrationen unter `supabase/migrations/` ablegen, nur den
 ## Arbeitsregeln (von Stefan)
 **Router (vor jeder Aufgabe):**
 1. Zusammenhängende Änderungen (App + Migration + Dashboard) in **einem** Worker-Thread.
-2. Fall A – Mikro-Korrektur zum letzten Thread (< 30 Min, gleicher PR): bestehenden Thread nutzen.
+2. Fall A – Mikro-Korrektur zum letzten Thread (< 30 Min, gleicher Bereich): bestehenden Thread nutzen.
 3. Fall B (Standard) – neue Aufgabe: genau **ein** frischer Worker-Thread.
 4. Fall C – nur bei ausdrücklich mehreren unabhängigen Aufgaben: je Aufgabe ein Thread.
 
@@ -73,9 +74,9 @@ Kommt eine DB dazu: Migrationen unter `supabase/migrations/` ablegen, nur den
 - Lesen: nur `CLAUDE.md`, relevante Skills (`.claude/skills/`) und gezielt betroffene Dateien.
 - Bei „Idee“ / „Vorschlag“ / „prüfe“: erst Vorschlag + Mockup unter `/mnt/project-files/vorschlaege/`,
   Umsetzung erst nach „go“ / „los“.
-- Reihenfolge: DB-Migration (mit Test) → Frontend → Dashboard; pro Repo ein abgestimmter PR.
-- Selbstprüfung vor dem PR (siehe oben), kein separater Test-Thread.
-- Architektur, Dateistruktur oder Schema ändern sich → `CLAUDE.md` im selben PR anpassen (≤ 200 Zeilen).
+- Reihenfolge: DB-Migration (mit Test) → Frontend → Dashboard; pro Repo ein abgestimmter Commit auf `main`.
+- Selbstprüfung vor dem Push (siehe oben), kein separater Test-Thread.
+- Architektur, Dateistruktur oder Schema ändern sich → `CLAUDE.md` im selben Commit anpassen (≤ 200 Zeilen).
 
 **SQL-Migrationen (Stefan spielt selbst im Supabase SQL Editor ein):**
 - Datei `/mnt/project-files/migrationen/<YYYYMMDDHHMMSS>_<name>.sql` an die Abschlussnachricht,
@@ -88,8 +89,8 @@ Kommt eine DB dazu: Migrationen unter `supabase/migrations/` ablegen, nur den
   insert into supabase_migrations.schema_migrations (version, name)
   values ('<YYYYMMDDHHMMSS>', '<name>') on conflict (version) do nothing;
   ```
-- Nachricht: „Datei komplett in den SQL Editor kopieren“ + ob vor oder nach Merge des App-PRs.
+- Nachricht: „Datei komplett in den SQL Editor kopieren“ + ob vor oder nach dem Push des App-Codes.
 - Nach dem Einspielen live (nur lesend) prüfen und kurz melden.
 
-**Abschluss-Rückmeldung:** nur Repos, geänderte Dateien, PR-Links, SQL-Datei(en),
-Reihenfolge (Migration einspielen → PRs mergen).
+**Abschluss-Rückmeldung:** nur Repos, geänderte Dateien, Commit-Links auf `main`, SQL-Datei(en),
+und ob noch etwas zu tun ist (z. B. Migration einspielen).
