@@ -65,7 +65,6 @@
     display: inline-grid; place-items: center; color: var(--ink); box-shadow: var(--shadow);
   }
   .icon-btn .ic { width: 19px; height: 19px; }
-  .icon-btn:hover { background: var(--hover); }
 
   main { max-width: 600px; margin: 0 auto; padding: 6px 16px 40px; }
   .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
@@ -86,7 +85,6 @@
   }
   .opt-row input:focus { box-shadow: inset 0 0 0 2px var(--p1); background: var(--card); }
   .rm { border: 0; background: none; color: var(--mute); cursor: pointer; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; }
-  .rm:hover { background: var(--well); color: var(--ink); }
   .rm:disabled { visibility: hidden; }
   .opt-tools { display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap; padding-left: 38px; }
   .small-btn {
@@ -101,7 +99,6 @@
     border: 0; background: var(--well); color: var(--text); border-radius: 999px; min-height: 32px;
     padding: 6px 14px; font-size: 13px; font-weight: 500; cursor: pointer; font-variant-numeric: tabular-nums;
   }
-  .chip:hover { background: var(--hover); }
   .chip.active { background: var(--ink); color: var(--card); font-weight: 600; }
   .count-row input {
     width: 72px; min-height: 32px; padding: 6px 10px; border-radius: 999px; border: 0; outline: none;
@@ -117,7 +114,6 @@
     transition: transform .12s, filter .15s;
   }
   .go .ic { width: 20px; height: 20px; }
-  .go:hover { filter: brightness(1.06); }
   .go:active { transform: scale(.98); }
 
   /* Verlauf */
@@ -131,7 +127,6 @@
     background: var(--card); border-radius: var(--radius-s); box-shadow: var(--shadow); padding: 11px 14px;
     cursor: pointer; text-align: left; width: 100%;
   }
-  .hist-item:hover { background: color-mix(in srgb, var(--card) 94%, var(--ink)); }
   .hist-win { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; min-width: 0; }
   .hist-win span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hist-win .ic { width: 16px; height: 16px; }
@@ -223,7 +218,6 @@
     background: var(--well); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
   :root[data-theme="dark"] .pop .btn:not(.primary) { background: #3a3a3c; }
-  .btn:hover { filter: brightness(.97); }
   .btn.primary { color: var(--on-p1); background: var(--p1); }
   .btn .ic { width: 18px; height: 18px; }
 
@@ -251,7 +245,6 @@
     color: var(--ink); text-decoration: none; font-weight: 500; font-size: 13px; text-align: center;
     transition: transform .12s, background .15s;
   }
-  .tool:hover { background: color-mix(in srgb, var(--card) 94%, var(--ink)); }
   .tool:active { transform: scale(.96); }
   .tool .tool-ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--p1-soft); color: var(--p1); }
   .tool .tool-ico .ic { width: 20px; height: 20px; }
@@ -336,7 +329,6 @@
     background: none; border: 0; padding: 10px 14px; color: var(--ink);
     font-weight: 500; font-size: 15px; text-align: left; cursor: pointer;
   }
-  .land-item:hover { background: var(--well); }
   .land-item::after { content: ""; width: 7px; height: 7px; border: solid var(--mute); border-width: 1.8px 1.8px 0 0; transform: rotate(45deg); opacity: .6; }
   .land-item .nr { color: var(--mute); font-size: 12px; font-variant-numeric: tabular-nums; }
   .land-item .flag { font-size: 20px; line-height: 1; }
@@ -366,7 +358,6 @@
   .ort-actions .btn { text-align: center; text-decoration: none; color: var(--p1); font-size: 14px; white-space: nowrap; }
   #landTip { text-align: center; }
   a.mini-item { color: inherit; text-decoration: none; }
-  a.mini-item:hover { background: var(--well); }
 
   /* Ergebnis-Pop-Over der Werkzeuge */
   .res-emoji { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 10px; display: grid; place-items: center; background: var(--p1-soft); color: var(--p1); }
@@ -430,9 +421,33 @@
     dialog:not([open]) .pop { transform: scale(.96); transition: transform .22s ease; }
   }
 
+  /* Anzeigearten (docs/ANZEIGEARTEN.md): Hover-Effekte nur mit Maus/Trackpad */
+  @media (hover: hover) and (pointer: fine) {
+    .icon-btn:hover { background: var(--hover); }
+    .rm:hover { background: var(--well); color: var(--ink); }
+    .chip:hover { background: var(--hover); }
+    .go:hover { filter: brightness(1.06); }
+    .hist-item:hover { background: color-mix(in srgb, var(--card) 94%, var(--ink)); }
+    .btn:hover { filter: brightness(.97); }
+    .tool:hover { background: color-mix(in srgb, var(--card) 94%, var(--ink)); }
+    .land-item:hover { background: var(--well); }
+    a.mini-item:hover { background: var(--well); }
+  }
   @media (min-width: 700px) {
     main { padding-top: 14px; }
     .tool-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+  /* Anzeigearten (mvs2-bot.github.io/docs/ANZEIGEARTEN.md): bewusst eine Spalte; Touch ≥ 44 px, QHD etwas größer */
+  @media (pointer: coarse) {
+    .icon-btn { width: 44px; height: 44px; }
+    .small-btn, .chip, input:not([type=checkbox]):not([type=radio]):not([type=range]) { min-height: 44px; }
+    .chip, .rm { min-width: 44px; }
+    .rm { min-height: 44px; }
+    select { min-height: 44px; }
+  }
+  @media (min-width: 1600px) {
+    body { font-size: 15px; }
+    main { max-width: 680px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .coin.spinning, .spinning + .shadow { animation: none; }
