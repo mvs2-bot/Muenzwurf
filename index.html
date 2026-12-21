@@ -11,7 +11,17 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
   // Theme früh setzen (kein Aufblitzen). Standard ist hell, dunkel nur nach eigener Wahl.
-  try { if (JSON.parse(localStorage.getItem('mw.theme')) === 'dark') { document.documentElement.dataset.theme = 'dark'; document.querySelector('meta[name=theme-color]').content = '#000000'; } } catch (e) {}
+  // Theme gemeinsam mit allen mvs2-Apps (overall-theme); alter Schlüssel mw.theme wird einmalig übernommen.
+  try {
+    let t = localStorage.getItem('overall-theme');
+    const o = localStorage.getItem('mw.theme');
+    if (o !== null) {
+      let v = null; try { v = JSON.parse(o); } catch (e) {}
+      if (!t && (v === 'dark' || v === 'light')) localStorage.setItem('overall-theme', t = v);
+      localStorage.removeItem('mw.theme');
+    }
+    if (t === 'dark') { document.documentElement.dataset.theme = 'dark'; document.querySelector('meta[name=theme-color]').content = '#000000'; }
+  } catch (e) {}
 </script>
 <style>
   /* Münzwurf – Apple-Designsprache wie Zuhause/mvs2: Systemschrift, Karten auf grauem Grund, Linien-Symbole.
@@ -864,7 +874,7 @@
   $('#themeBtn').addEventListener('click', () => {
     const t = isDark() ? 'light' : 'dark';
     if (t === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
-    LS.set('mw.theme', t); themeIcon();
+    try { localStorage.setItem('overall-theme', t); } catch (e) {} themeIcon();
   });
   $('#themeBtn').innerHTML = swapIco('moon', 'sun');
   themeIcon();

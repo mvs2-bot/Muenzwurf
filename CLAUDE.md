@@ -20,7 +20,7 @@ kein Backend: alle Daten im Local Storage des Geräts.
 | `docs/` | Screenshots (nicht ausgeliefert) |
 
 ## Aufbau `index.html`
-- Früh-Skript im `<head>`: setzt Theme aus `mw.theme` (kein Aufblitzen).
+- Früh-Skript im `<head>`: setzt Theme aus `overall-theme` (gemeinsam mit allen mvs2-Apps, kein Aufblitzen); übernimmt einmalig das alte `mw.theme` und löscht es.
 - Views: `<main class="view" id="view-<name>">` für `coin` (Start), `wuerfel`, `rad`, `zahlt`,
   `teams`, `laender`, `ort`. Routing über Hash (`#rad` …) in `route()`; Register `TOOLS`.
 - Dialoge: `#throwDlg` (Wurf-Animation), `#resDlg` (Münz-Ergebnis), `#toolDlg` (Werkzeug-Ergebnis
@@ -31,7 +31,7 @@ kein Backend: alle Daten im Local Storage des Geräts.
 - URL-Parameter: `a`, `b`, `o` (2–6 Optionen, Komma), `n` (1–999 Würfe).
 
 ### Local-Storage-Schlüssel (Präfix `mw.`)
-`mw.settings`, `mw.history` (max. 50), `mw.theme`, `mw.dice`, `mw.wheel`, `mw.pay`, `mw.teams`,
+`mw.settings`, `mw.history` (max. 50), `mw.dice`, `mw.wheel`, `mw.pay`, `mw.teams`,
 `mw.laender`, `mw.ort`. Neue Schlüssel ebenfalls mit `mw.`; bestehende Formate abwärtskompatibel
 lesen (siehe `normEntry()`).
 
