@@ -12,7 +12,7 @@ kein Backend: alle Daten im Local Storage des Geräts.
 | Datei | Zweck |
 |---|---|
 | `index.html` | ganze App: HTML, CSS (`<style>`), JS (ein `<script>` am Ende), SVG-Sprite (`#i-*`) |
-| `shared/ios-nav.js` | iOS-Navigationsleiste für installierte Web-Apps. **Kopie** – Original in `mvs2-bot.github.io/shared/ios-nav.js`, dort ändern |
+| `/shared/ios-nav.js` | zentral aus `mvs2-bot.github.io/shared/` geladen (keine Kopie mehr, im SW-Cache); nur dort ändern |
 | `sw.js` | Service Worker (Cache `muenzwurf-vNN`, Liste `ASSETS`) |
 | `manifest.json` | PWA-Manifest inkl. `shortcuts` je Werkzeug |
 | `grenzen.json` | vereinfachte Landesgrenzen (Natural Earth) für 197 Länder – nicht von Hand ändern |
@@ -49,7 +49,7 @@ lesen (siehe `normEntry()`).
 ## Service Worker
 - Navigation: network-first (3 s Timeout, dann Cache); übrige Dateien: stale-while-revalidate.
 - Neue/umbenannte/entfernte Dateien → `ASSETS` anpassen **und** `CACHE` hochzählen.
-- Änderungen an gecachten Dateien (inkl. `index.html`, `shared/ios-nav.js`, `manifest.json`,
+- Änderungen an gecachten Dateien (inkl. `index.html`, `manifest.json`,
   Icons, `grenzen.json`) → Cache-Version hochzählen (Projektregel).
 
 ## Supabase / Dashboard
