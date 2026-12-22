@@ -98,6 +98,7 @@
   .rm { border: 0; background: none; color: var(--mute); cursor: pointer; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; }
   .rm:disabled { visibility: hidden; }
   .opt-tools { display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap; padding-left: 38px; }
+  .opt-tools.flush { padding-left: 0; }
   .small-btn {
     border: 0; background: none; padding: 6px 0; display: inline-flex; align-items: center; gap: 5px;
     font-weight: 600; font-size: 14px; cursor: pointer; color: var(--p1);
@@ -244,12 +245,12 @@
 
   /* ---------- Weitere Werkzeuge ---------- */
   .brand a { color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-  #backBtn { text-decoration: none; color: var(--p1); }
+  #backBtn { text-decoration: none; color: var(--p1); justify-content: center; }
   #backBtn .ic { width: 20px; height: 20px; stroke-width: 2.2; }
   .view[hidden], #backBtn[hidden] { display: none; }
 
   section.tools { margin-top: 24px; }
-  .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tool-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .tool {
     display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 4px 12px;
     background: var(--card); border-radius: var(--radius-s); box-shadow: var(--shadow);
@@ -296,6 +297,32 @@
   .dice-sum { text-align: center; margin-top: 14px; min-height: 2.8em; }
   .dice-sum b { display: block; font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
   .dice-sum span { color: var(--mute); font-size: 13px; }
+  /* Zufallszahl */
+  .num-range { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .num-range input, .list-new input {
+    flex: 1; min-width: 0; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: var(--well); color: var(--ink);
+    font: inherit; font-size: 16px; font-weight: 600; outline: none; font-variant-numeric: tabular-nums;
+  }
+  .num-range input:focus, .list-new input:focus { box-shadow: inset 0 0 0 2px var(--p1); }
+  .num-out { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; min-height: 92px; margin-top: 16px; font-variant-numeric: tabular-nums; }
+  .num-out b { font-size: 24px; font-weight: 700; color: var(--ink); background: var(--well); border-radius: 12px; padding: 8px 14px; }
+  .num-out b:only-child { font-size: 54px; line-height: 1.2; background: none; color: var(--p1); overflow-wrap: anywhere; }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 10px; font-size: 14px; color: var(--ink); }
+  .check input { width: 20px; height: 20px; accent-color: var(--p1); }
+  .order-list { counter-reset: o; list-style: none; margin: 18px 0 0; padding: 0; background: var(--card); border-radius: var(--radius-s); box-shadow: var(--shadow); overflow: hidden; }
+  .order-list:empty { display: none; }
+  .order-list li { counter-increment: o; display: flex; align-items: center; gap: 12px; padding: 11px 14px; font-size: 15px; color: var(--ink); overflow-wrap: anywhere; }
+  .order-list li + li { border-top: 1px solid var(--sep); }
+  .order-list li::before { content: counter(o); width: 24px; flex: none; text-align: center; font-weight: 700; color: var(--p1); }
+  .order-list li:first-child { font-weight: 700; }
+  /* Gespeicherte Listen */
+  .list-new { display: flex; gap: 8px; margin: 14px 0; }
+  .list-new .btn { flex: none; padding-inline: 16px; }
+  .saved { list-style: none; margin: 0 0 14px; padding: 0; text-align: left; max-height: 44vh; overflow: auto; }
+  .saved li { display: flex; align-items: center; border-top: 1px solid var(--sep); }
+  .saved .ld { flex: 1; min-width: 0; min-height: 52px; padding: 8px 0; border: 0; background: none; text-align: left; font: inherit; color: var(--mute); font-size: 12px; cursor: pointer; }
+  .saved .ld b { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .saved .ld span, .saved .ld b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
   .mini-hist { display: grid; background: var(--card); border-radius: var(--radius-s); box-shadow: var(--shadow); overflow: hidden; }
   .mini-hist .empty { box-shadow: none; }
   .mini-item {
@@ -446,7 +473,7 @@
   }
   @media (min-width: 700px) {
     main { padding-top: 14px; }
-    .tool-grid { grid-template-columns: repeat(6, 1fr); }
+    .tool-grid { grid-template-columns: repeat(8, 1fr); }
   }
   /* Anzeigearten (mvs2-bot.github.io/docs/ANZEIGEARTEN.md): bewusst eine Spalte; Touch ≥ 44 px, QHD etwas größer */
   @media (pointer: coarse) {
@@ -456,6 +483,7 @@
     .rm { min-height: 44px; }
     select { min-height: 44px; }
   }
+  @media (max-width: 359px) { .tool { font-size: 11px; } }
   @media (min-width: 1600px) {
     body { font-size: 15px; }
     main { max-width: 680px; }
@@ -490,6 +518,9 @@
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
   <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16"/></symbol>
+  <symbol id="i-order" viewBox="0 0 24 24"><path d="M11 6h9M11 12h9M11 18h9M4 5l1.5-1v5M4 14.5c.4-1 2.8-1 2.8.4 0 1.200-2.800 2-2.800 3.600h3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M6 4.5h12a1 1 0 0 1 1 1V20l-7-4-7 4V5.500a1 1 0 0 1 1-1z"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4M8.5 10.5H7A2.5 2.5 0 0 0 4.5 13v5A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-5a2.5 2.5 0 0 0-2.5-2.5h-1.5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3.5M8 20.5h8M9.5 17.5h5"/></symbol>
@@ -540,6 +571,8 @@
       <a class="tool" href="#rad"><span class="tool-ico"><svg class="ic"><use href="#i-wheel"/></svg></span>Glücksrad</a>
       <a class="tool" href="#zahlt"><span class="tool-ico"><svg class="ic"><use href="#i-wallet"/></svg></span>Wer zahlt?</a>
       <a class="tool" href="#teams"><span class="tool-ico"><svg class="ic"><use href="#i-users"/></svg></span>Teams</a>
+      <a class="tool" href="#zahl"><span class="tool-ico"><svg class="ic"><use href="#i-hash"/></svg></span>Zahl</a>
+      <a class="tool" href="#folge"><span class="tool-ico"><svg class="ic"><use href="#i-order"/></svg></span>Reihenfolge</a>
       <a class="tool" href="#laender"><span class="tool-ico"><svg class="ic"><use href="#i-globe"/></svg></span>Länder</a>
       <a class="tool" href="#ort"><span class="tool-ico"><svg class="ic"><use href="#i-pin"/></svg></span>Zufallsort</a>
     </nav>
@@ -587,7 +620,7 @@
   <div class="card sec-gap">
     <span class="lbl">Felder</span>
     <div class="opt-list" id="wheelList"></div>
-    <div class="opt-tools"><button class="small-btn" id="wheelAdd"><svg class="ic"><use href="#i-plus"/></svg> Feld hinzufügen</button></div>
+    <div class="opt-tools"><button class="small-btn" id="wheelAdd"><svg class="ic"><use href="#i-plus"/></svg> Feld hinzufügen</button><button class="small-btn" id="wheelLists"><svg class="ic"><use href="#i-list"/></svg> Listen</button></div>
   </div>
 </main>
 
@@ -596,9 +629,13 @@
   <div class="card">
     <span class="lbl">Wer ist dabei?</span>
     <div class="opt-list" id="payList"></div>
-    <div class="opt-tools"><button class="small-btn" id="payAdd"><svg class="ic"><use href="#i-plus"/></svg> Person hinzufügen</button></div>
+    <div class="opt-tools"><button class="small-btn" id="payAdd"><svg class="ic"><use href="#i-plus"/></svg> Person hinzufügen</button><button class="small-btn" id="payLists"><svg class="ic"><use href="#i-list"/></svg> Listen</button></div>
     <button class="go" id="payGo"><svg class="ic"><use href="#i-wallet"/></svg> Wer zahlt?</button>
   </div>
+  <section class="history" id="payStat" hidden>
+    <div class="hist-head"><h2>Bisher gezahlt</h2><button class="link-btn" id="payClear">Löschen</button></div>
+    <div class="mini-hist" id="payHist"></div>
+  </section>
 </main>
 
 <!-- Team-Auslosung -->
@@ -606,6 +643,7 @@
   <div class="card">
     <label class="lbl" for="teamNames">Namen <span class="cnt" id="teamCnt"></span></label>
     <textarea id="teamNames" rows="7" placeholder="Ein Name pro Zeile (oder mit Komma getrennt)"></textarea>
+    <div class="opt-tools flush"><button class="small-btn" id="teamLists"><svg class="ic"><use href="#i-list"/></svg> Listen</button></div>
     <span class="lbl sec-gap">Anzahl Teams</span>
     <div class="chip-row" id="teamCount"></div>
     <div class="hint" id="teamHint"></div>
@@ -616,6 +654,36 @@
     <button class="btn" id="teamCopy"><span class="swap-ic"><svg class="ic"><use href="#i-copy"/></svg><svg class="ic"><use href="#i-check"/></svg></span> <span class="bt">Kopieren</span></button>
     <button class="btn" id="teamShare" hidden><svg class="ic"><use href="#i-share"/></svg> Teilen</button>
   </div>
+</main>
+
+<!-- Zufallszahl -->
+<main class="view" id="view-zahl" hidden>
+  <div class="card">
+    <span class="lbl">Zahlenbereich</span>
+    <div class="num-range"><input id="numMin" type="number" inputmode="numeric" aria-label="Kleinste Zahl"><span>bis</span><input id="numMax" type="number" inputmode="numeric" aria-label="Größte Zahl"></div>
+    <span class="lbl sec-gap">Wie viele Zahlen?</span>
+    <div class="chip-row" id="numCount"></div>
+    <label class="check" id="numUniqRow"><input type="checkbox" id="numUniq"> Keine Zahl doppelt</label>
+    <div class="num-out" id="numOut" aria-live="polite"></div>
+    <div class="hint" id="numHint"></div>
+    <button class="go" id="numGo"><svg class="ic"><use href="#i-hash"/></svg> Zahl ziehen</button>
+  </div>
+  <section class="history" id="numHistSec">
+    <div class="hist-head"><h2>Letzte Zahlen</h2><button class="link-btn" id="numClear">Löschen</button></div>
+    <div class="mini-hist" id="numHist"></div>
+  </section>
+</main>
+
+<!-- Reihenfolge -->
+<main class="view" id="view-folge" hidden>
+  <div class="card">
+    <label class="lbl" for="orderNames">Wer oder was? <span class="cnt" id="orderCnt"></span></label>
+    <textarea id="orderNames" rows="6" placeholder="Ein Eintrag pro Zeile (oder mit Komma getrennt)"></textarea>
+    <div class="opt-tools flush"><button class="small-btn" id="orderLists"><svg class="ic"><use href="#i-list"/></svg> Listen</button></div>
+    <button class="go" id="orderGo"><svg class="ic"><use href="#i-order"/></svg> Reihenfolge auslosen</button>
+  </div>
+  <ol class="order-list" id="orderOut" aria-live="polite"></ol>
+  <div class="team-actions" id="orderActions" hidden><button class="btn" id="orderShare"></button></div>
 </main>
 
 <!-- Länder-Auswahl -->
@@ -716,6 +784,16 @@
       <button class="btn share-btn" id="tdShare"></button>
       <button class="link-btn res-extra" id="tdExtra" hidden></button>
     </div>
+  </div>
+</dialog>
+
+<!-- Pop-Over: gespeicherte Listen (Glücksrad, Wer zahlt?, Teams, Reihenfolge) -->
+<dialog id="listDlg" aria-labelledby="listTitle">
+  <div class="pop">
+    <div class="res-label" id="listTitle">Gespeicherte Listen</div>
+    <form class="list-new" id="listForm"><input id="listName" maxlength="30" autocomplete="off" placeholder="Name, z. B. Freunde" aria-label="Name der Liste"><button class="btn primary">Sichern</button></form>
+    <ul class="saved" id="listSaved"></ul>
+    <div class="actions"><button class="btn" id="listClose">Schließen</button></div>
   </div>
 </dialog>
 
@@ -1084,13 +1162,13 @@
   renderHistory();
 
   /* =====================================================================
-     Weitere Entscheidungshelfer: Würfel, Glücksrad, Wer zahlt?, Teams, Länder, Zufallsort
+     Weitere Entscheidungshelfer: Würfel, Glücksrad, Wer zahlt?, Teams, Zahl, Reihenfolge, Länder, Zufallsort
      ===================================================================== */
 
-  /* ---------- Navigation (#wuerfel, #rad, #zahlt, #teams, #laender, #ort) ---------- */
-  const TOOLS = { wuerfel: 'Würfel', rad: 'Glücksrad', zahlt: 'Wer zahlt?', teams: 'Team-Auslosung',
+  /* ---------- Navigation (#wuerfel, #rad, #zahlt, #teams, #zahl, #folge, #laender, #ort) ---------- */
+  const TOOLS = { wuerfel: 'Würfel', rad: 'Glücksrad', zahlt: 'Wer zahlt?', teams: 'Team-Auslosung', zahl: 'Zufallszahl', folge: 'Reihenfolge',
     laender: 'Länder-Auswahl', ort: 'Zufallsort' };
-  const toolDlg = $('#toolDlg'), backBtn = $('#backBtn');
+  const toolDlg = $('#toolDlg'), listDlg = $('#listDlg'), backBtn = $('#backBtn');
   let view = 'coin', fromHome = false;
 
   function route() {
@@ -1104,6 +1182,7 @@
     if (view === 'coin') fromHome = false;
     if (resDlg.open) resDlg.close();
     if (toolDlg.open) toolDlg.close();
+    if (listDlg.open) listDlg.close();
     if (view === 'rad') drawWheel();
     if (view === 'ort') ortShow();
     scrollTo(0, 0);
@@ -1168,6 +1247,7 @@
         if (!silent) change?.();
       },
       remove(i) { if (items.length <= min) return; items.splice(i, 1); api.render(); persist(); },
+      set(list) { items.splice(0, items.length, ...list.slice(0, max)); while (items.length < min) items.push(''); api.render(); persist(); },
       lock(on) { el.inert = on; addBtn.inert = on; }
     };
     addBtn.addEventListener('click', () => {
@@ -1177,6 +1257,40 @@
     api.render(-1, true);
     return api;
   }
+
+  /* ---------- Gespeicherte Listen: in allen Werkzeugen mit Namen nutzbar ---------- */
+  let lists = LS.get('mw.lists', []);
+  lists = (Array.isArray(lists) ? lists : []).filter(l => l && typeof l.name === 'string' && Array.isArray(l.items)).slice(0, 30)
+    .map(l => ({ name: l.name.slice(0, 30), items: l.items.map(x => String(x).slice(0, 40)).slice(0, 200) }));
+  let listTarget = null; // { get, set } des Werkzeugs, das den Dialog geöffnet hat
+  function renderLists() {
+    const ul = $('#listSaved'); ul.innerHTML = '';
+    if (!lists.length) { const li = document.createElement('li'); li.textContent = 'Noch keine Liste gesichert.'; li.style.cssText = 'padding:14px 0;color:var(--mute);font-size:13px'; ul.appendChild(li); }
+    lists.forEach((l, i) => {
+      const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('b'), t = document.createElement('span'), x = document.createElement('button');
+      b.className = 'ld'; n.textContent = l.name; t.textContent = l.items.join(', '); b.append(n, t);
+      b.addEventListener('click', () => { listTarget.set(l.items); listDlg.close(); });
+      x.className = 'rm'; x.innerHTML = ico('x'); x.setAttribute('aria-label', 'Liste ' + l.name + ' löschen');
+      x.addEventListener('click', () => { lists.splice(i, 1); LS.set('mw.lists', lists); renderLists(); });
+      li.append(b, x); ul.appendChild(li);
+    });
+  }
+  function listButton(btn, target) {
+    $(btn).addEventListener('click', () => {
+      listTarget = target; renderLists(); $('#listName').value = '';
+      $('#listForm').style.display = target.get().length < 2 ? 'none' : '';
+      listDlg.showModal();
+    });
+  }
+  $('#listForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('#listName').value.trim();
+    if (!name) { $('#listName').focus(); return; }
+    lists = [{ name, items: listTarget.get() }, ...lists.filter(l => l.name.toLowerCase() !== name.toLowerCase())].slice(0, 30);
+    LS.set('mw.lists', lists); $('#listName').value = ''; $('#listName').blur(); renderLists();
+  });
+  $('#listClose').addEventListener('click', () => listDlg.close());
+  listDlg.addEventListener('click', e => { if (e.target === listDlg) listDlg.close(); });
 
   function chips(el, values, label, active, onPick) {
     el.innerHTML = '';
@@ -1271,6 +1385,7 @@
   const SVG = 'http://www.w3.org/2000/svg', wheel = $('#wheel');
   const wheelList = makeList($('#wheelList'), $('#wheelAdd'), 'mw.wheel', ['Pizza', 'Sushi', 'Döner', 'Pasta'],
     { min: 2, max: 12, ph: i => 'Feld ' + (i + 1), change: () => drawWheel() });
+  listButton('#wheelLists', { get: () => wheelList.names(), set: l => wheelList.set(l) });
   let wheelRot = 0, wheelBusy = false;
 
   // Nachbarfelder nie gleichfarbig (auch nicht letztes neben erstem)
@@ -1335,7 +1450,20 @@
   /* ---------- 💸 Wer zahlt? ---------- */
   const payList = makeList($('#payList'), $('#payAdd'), 'mw.pay', ['', '', ''],
     { min: 2, max: 12, ph: i => 'Person ' + (i + 1) });
+  listButton('#payLists', { get: () => payList.names(), set: l => payList.set(l) });
   let payBusy = false;
+  // Wie oft hat wer gezahlt? (Name → Anzahl)
+  let paid = LS.get('mw.paid', []); // [[Name, Anzahl], …]
+  paid = new Map((Array.isArray(paid) ? paid : []).filter(x => Array.isArray(x) && typeof x[0] === 'string' && x[1] > 0).slice(0, 50));
+  function renderPaid() {
+    const box = $('#payHist'); box.innerHTML = ''; $('#payStat').hidden = !paid.size;
+    [...paid].sort((a, b) => b[1] - a[1]).forEach(([n, c]) => {
+      const d = document.createElement('div'), a = document.createElement('span'), b = document.createElement('b');
+      d.className = 'mini-item'; a.textContent = n; b.textContent = c + '×'; d.append(a, b); box.appendChild(d);
+    });
+  }
+  $('#payClear').addEventListener('click', () => { paid.clear(); LS.set('mw.paid', []); renderPaid(); });
+  renderPaid();
   const payHot = idx => payList.rows.forEach((r, i) => r.classList.toggle('hot', i === idx));
 
   async function whoPays() {
@@ -1362,6 +1490,7 @@
     await sleep(skip.skipped ? 350 : 500);
     go.innerHTML = goLabel;
     payList.lock(false); payBusy = false;
+    paid.set(nm[loser], (paid.get(nm[loser]) || 0) + 1); LS.set('mw.paid', [...paid].slice(-50)); renderPaid();
     if (view !== 'zahlt') return;
     showToolResult({
       emoji: '💸', icon: 'wallet', label: 'Heute zahlt', win: nm[loser], color: loser,
@@ -1419,6 +1548,7 @@
   }
   teamNames.value = teams.names;
   teamNames.addEventListener('input', () => { teams.names = teamNames.value; saveTeams(); teamHint(); });
+  listButton('#teamLists', { get: parseNames, set: l => { teamNames.value = teams.names = l.join('\n'); saveTeams(); teamHint(); } });
   chips($('#teamCount'), [2, 3, 4, 5, 6], v => v, teams.k, v => { teams.k = v; saveTeams(); teamHint(); });
   $('#teamGo').addEventListener('click', drawTeams);
   const teamText = () => teams.last.map((m, i) => `Team ${i + 1}: ${m.join(', ')}`).join('\n');
@@ -1431,6 +1561,81 @@
   $('#teamShare').hidden = !canShare;
   $('#teamShare').addEventListener('click', e => { if (teams.last) shareText('👥 Teams\n' + teamText(), e.currentTarget); });
   teamHint(); renderTeams(teams.last);
+
+  /* ---------- Zufallszahl ---------- */
+  const NUM_LIMIT = 1e9;
+  const num = Object.assign({ min: 1, max: 100, n: 1, uniq: true, hist: [] }, LS.get('mw.zahl', {}));
+  if (!Array.isArray(num.hist)) num.hist = [];
+  const saveNum = () => LS.set('mw.zahl', num);
+  let numBusy = false;
+  const numVal = (el, d) => { const v = parseInt(el.value, 10); return isNaN(v) ? d : Math.max(-NUM_LIMIT, Math.min(NUM_LIMIT, v)); };
+  function numRead() { num.min = numVal($('#numMin'), 1); num.max = numVal($('#numMax'), 100); num.uniq = $('#numUniq').checked; saveNum(); numHint(); }
+  function numSpan() { return Math.abs(num.max - num.min) + 1; }
+  function numHint() {
+    $('#numUniqRow').hidden = num.n === 1; $('#numUniqRow').style.display = num.n === 1 ? 'none' : '';
+    const few = num.uniq && num.n > numSpan();
+    $('#numHint').textContent = few ? `Im Bereich gibt es nur ${numSpan()} verschiedene Zahlen.` : '';
+    $('#numGo').disabled = few;
+    $('#numGo').innerHTML = ico('hash') + (num.n === 1 ? ' Zahl ziehen' : ` ${num.n} Zahlen ziehen`);
+  }
+  function numDraw(n) {
+    const lo = Math.min(num.min, num.max), span = numSpan(), out = [];
+    while (out.length < n) { const v = lo + randomInt(span); if (!num.uniq || n === 1 || !out.includes(v)) out.push(v); }
+    return out;
+  }
+  function numShow(v) { const o = $('#numOut'); o.innerHTML = ''; v.forEach(x => { const b = document.createElement('b'); b.textContent = x.toLocaleString('de-DE'); o.appendChild(b); }); }
+  function renderNumHist() {
+    const box = $('#numHist'); box.innerHTML = ''; $('#numHistSec').hidden = !num.hist.length;
+    num.hist.forEach(h => {
+      const d = document.createElement('div'), a = document.createElement('span'), b = document.createElement('b');
+      d.className = 'mini-item'; a.textContent = h.r; b.textContent = h.v.map(x => Number(x).toLocaleString('de-DE')).join(' · '); b.style.textAlign = 'right'; d.append(a, b); box.appendChild(d);
+    });
+  }
+  async function drawNum() {
+    if (numBusy) return; numRead(); if ($('#numGo').disabled) return;
+    numBusy = true;
+    const v = numDraw(num.n);
+    if (!reduceMotion()) for (let i = 0; i < 9; i++) { numShow(numDraw(num.n)); await sleep(50 + i * 9); }
+    numShow(v);
+    num.hist = [{ r: `${Math.min(num.min, num.max).toLocaleString('de-DE')} bis ${Math.max(num.min, num.max).toLocaleString('de-DE')}`, v }, ...num.hist].slice(0, 10);
+    saveNum(); renderNumHist();
+    if (navigator.vibrate) navigator.vibrate(40);
+    numBusy = false;
+  }
+  $('#numMin').value = num.min; $('#numMax').value = num.max; $('#numUniq').checked = num.uniq;
+  ['#numMin', '#numMax', '#numUniq'].forEach(q => $(q).addEventListener('change', numRead));
+  ['#numMin', '#numMax'].forEach(q => $(q).addEventListener('focus', e => e.target.select()));
+  chips($('#numCount'), [1, 2, 3, 5, 6, 10], v => v, num.n, v => { num.n = v; $('#numOut').innerHTML = ''; numRead(); });
+  $('#numGo').addEventListener('click', drawNum);
+  $('#numClear').addEventListener('click', () => { num.hist = []; saveNum(); renderNumHist(); });
+  numHint(); renderNumHist();
+
+  /* ---------- Reihenfolge ---------- */
+  const order = Object.assign({ names: '', last: null }, LS.get('mw.folge', {}));
+  const saveOrder = () => LS.set('mw.folge', order);
+  const orderNames = $('#orderNames');
+  let orderBusy = false;
+  const orderItems = () => orderNames.value.split(/[\n,;]+/).map(s => s.trim().slice(0, 40)).filter(Boolean).slice(0, 200);
+  function orderHint() { const n = orderItems().length; $('#orderCnt').textContent = n ? `(${n})` : ''; $('#orderGo').disabled = n < 2; }
+  function renderOrder(l) {
+    const ol = $('#orderOut'); ol.innerHTML = ''; $('#orderActions').hidden = !l;
+    (l || []).forEach(x => { const li = document.createElement('li'); li.textContent = x; ol.appendChild(li); });
+  }
+  $('#orderGo').addEventListener('click', async () => {
+    if (orderBusy) return; orderBusy = true; orderNames.inert = true;
+    const items = orderItems();
+    if (!reduceMotion()) for (let f = 0; f < 10; f++) { renderOrder(shuffle(items)); await sleep(80); }
+    order.last = shuffle(items); saveOrder(); renderOrder(order.last);
+    $('#orderOut').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (navigator.vibrate) navigator.vibrate([40, 60, 90]);
+    orderNames.inert = false; orderBusy = false;
+  });
+  orderNames.value = order.names;
+  orderNames.addEventListener('input', () => { order.names = orderNames.value; saveOrder(); orderHint(); });
+  listButton('#orderLists', { get: orderItems, set: l => { orderNames.value = order.names = l.join('\n'); saveOrder(); orderHint(); } });
+  $('#orderShare').innerHTML = SHARE_LABEL;
+  $('#orderShare').addEventListener('click', e => { if (order.last) shareText('Reihenfolge\n' + order.last.map((x, i) => `${i + 1}. ${x}`).join('\n'), e.currentTarget); });
+  orderHint(); renderOrder(Array.isArray(order.last) ? order.last : null);
 
   /* ---------- 🌍 Länder (193 UN-Mitglieder + Vatikanstadt, Palästina, Kosovo, Taiwan) ---------- */
   // Kürzel Name Erdteil – E Europa, A Asien, F Afrika, N Nord- und Mittelamerika, S Südamerika, O Ozeanien
