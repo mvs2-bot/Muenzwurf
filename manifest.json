@@ -81,6 +81,17 @@
       ]
     },
     {
+      "name": "Turnier",
+      "url": "./#turnier",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Länder-Auswahl",
       "url": "./#laender",
       "icons": [

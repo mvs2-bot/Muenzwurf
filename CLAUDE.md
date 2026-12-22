@@ -4,7 +4,7 @@ Kompakte Arbeitsgrundlage für Claude. Details für Nutzer stehen in `README.md`
 Sprache: immer Deutsch, kurz, Ergebnis zuerst. Keine Secrets/Keys ins Repo.
 
 ## Was ist das?
-Statische PWA „Münzwurf – Entscheidungshilfe“ (Münze werfen + 8 Werkzeuge), gehostet auf
+Statische PWA „Münzwurf – Entscheidungshilfe“ (Münze werfen + 9 Werkzeuge), gehostet auf
 GitHub Pages (Branch `main`, Ordner `/`). Kein Build, kein Framework, keine Abhängigkeiten,
 kein Backend: alle Daten im Local Storage des Geräts.
 
@@ -22,7 +22,7 @@ kein Backend: alle Daten im Local Storage des Geräts.
 ## Aufbau `index.html`
 - Früh-Skript im `<head>`: setzt Theme aus `overall-theme` (gemeinsam mit allen mvs2-Apps, kein Aufblitzen); übernimmt einmalig das alte `mw.theme` und löscht es.
 - Views: `<main class="view" id="view-<name>">` für `coin` (Start), `wuerfel`, `rad`, `zahlt`,
-  `teams`, `zahl`, `folge`, `laender`, `ort`. Routing über Hash (`#rad` …) in `route()`; Register `TOOLS`.
+  `teams`, `zahl`, `folge`, `turnier`, `laender`, `ort`. Routing über Hash (`#rad` …) in `route()`; Register `TOOLS`.
 - Dialoge: `#throwDlg` (Wurf-Animation), `#resDlg` (Münz-Ergebnis), `#toolDlg` (Werkzeug-Ergebnis
   über `showToolResult({...})`). `#updateToast` = „Neue Version – tippen zum Laden“.
 - Hilfen: `$()`, `LS.get/set` (JSON im Local Storage), `randomInt()` (crypto, ohne Modulo-Bias),
@@ -32,7 +32,7 @@ kein Backend: alle Daten im Local Storage des Geräts.
 
 ### Local-Storage-Schlüssel (Präfix `mw.`)
 `mw.settings`, `mw.history` (max. 50), `mw.dice`, `mw.wheel`, `mw.pay`, `mw.teams`,
-`mw.laender`, `mw.ort`, `mw.zahl`, `mw.folge`, `mw.paid` (Wer zahlt?), `mw.lists` (gespeicherte Listen, `listButton()`). Neue Schlüssel ebenfalls mit `mw.`; bestehende Formate abwärtskompatibel
+`mw.laender`, `mw.ort`, `mw.zahl`, `mw.folge`, `mw.paid` (Wer zahlt?), `mw.wheel.w` (Gewichte), `mw.turnier`, `mw.lists` (gespeicherte Listen, `listButton()`). Neue Schlüssel ebenfalls mit `mw.`; bestehende Formate abwärtskompatibel
 lesen (siehe `normEntry()`).
 
 ## Design-Tokens (CSS-Variablen in `:root`, Dunkel in `:root[data-theme="dark"]`)

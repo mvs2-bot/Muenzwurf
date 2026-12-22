@@ -95,6 +95,9 @@
     transition: background .15s, box-shadow .15s;
   }
   .opt-row input:focus { box-shadow: inset 0 0 0 2px var(--p1); background: var(--card); }
+  .opt-row.has-wt { grid-template-columns: 28px 1fr auto 32px; }
+  .wt { border: 0; min-width: 40px; height: 32px; padding: 0 8px; border-radius: 999px; background: var(--well); color: var(--mute); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .wt.on { background: var(--p1-soft); color: var(--p1); }
   .rm { border: 0; background: none; color: var(--mute); cursor: pointer; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; }
   .rm:disabled { visibility: hidden; }
   .opt-tools { display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap; padding-left: 38px; }
@@ -250,7 +253,7 @@
   .view[hidden], #backBtn[hidden] { display: none; }
 
   section.tools { margin-top: 24px; }
-  .tool-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .tool {
     display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 4px 12px;
     background: var(--card); border-radius: var(--radius-s); box-shadow: var(--shadow);
@@ -355,6 +358,21 @@
   .team h3 { margin: 0; padding: 8px 12px; color: var(--on-c); font-size: 13px; font-weight: 600; }
   .team ol { margin: 0; padding: 8px 12px 10px 32px; font-weight: 500; color: var(--ink); }
   .team li { padding: 2px 0; overflow-wrap: anywhere; }
+  .round { margin: 18px 0 8px; font-size: 13px; font-weight: 600; color: var(--mute); }
+  .game { display: grid; grid-template-columns: 1fr auto 1fr; gap: 2px; padding: 4px; margin-bottom: 8px; background: var(--card); border-radius: var(--radius-s); box-shadow: var(--shadow); }
+  .game button { min-height: 40px; min-width: 0; padding: 6px 10px; border: 0; border-radius: 9px; background: none; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; cursor: pointer; }
+  .game button:disabled { color: var(--mute); cursor: default; }
+  .game .mid { display: grid; place-items: center; min-width: 40px; color: var(--mute); font-size: 12px; }
+  .game .won { background: var(--p1-soft); color: var(--p1); font-weight: 600; }
+  .game .lost { color: var(--mute); }
+  .cup-win { margin-bottom: 10px; text-align: center; color: var(--ink); font-size: 18px; font-weight: 600; }
+  .cup-win .ic { width: 30px; height: 30px; display: block; margin: 0 auto 6px; color: var(--p1); }
+  .cup-tab { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .cup-tab th { font-size: 12px; font-weight: 500; color: var(--mute); padding: 0 0 6px 8px; text-align: right; }
+  .cup-tab td { border-top: 1px solid var(--sep); padding: 8px 0 8px 8px; text-align: right; }
+  .cup-tab th:nth-child(2), .cup-tab td:nth-child(2) { text-align: left; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+  .cup-tab th:first-child, .cup-tab td:first-child { width: 24px; padding-left: 0; text-align: left; color: var(--mute); }
+  .cup-tab td:last-child { color: var(--ink); font-weight: 600; }
   .team-actions { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
   .team-actions .btn { padding: 10px 16px; background: var(--card); box-shadow: var(--shadow); color: var(--p1); }
 
@@ -473,7 +491,7 @@
   }
   @media (min-width: 700px) {
     main { padding-top: 14px; }
-    .tool-grid { grid-template-columns: repeat(8, 1fr); }
+    .tool { flex-direction: row; gap: 10px; padding: 10px 12px; text-align: left; }
   }
   /* Anzeigearten (mvs2-bot.github.io/docs/ANZEIGEARTEN.md): bewusst eine Spalte; Touch ≥ 44 px, QHD etwas größer */
   @media (pointer: coarse) {
@@ -481,6 +499,8 @@
     .small-btn, .chip, input:not([type=checkbox]):not([type=radio]):not([type=range]) { min-height: 44px; }
     .chip, .rm { min-width: 44px; }
     .rm { min-height: 44px; }
+    .wt { min-width: 44px; height: 44px; }
+    .game button, .cup-mode .chip { min-height: 44px; }
     select { min-height: 44px; }
   }
   @media (max-width: 359px) { .tool { font-size: 11px; } }
@@ -573,6 +593,7 @@
       <a class="tool" href="#teams"><span class="tool-ico"><svg class="ic"><use href="#i-users"/></svg></span>Teams</a>
       <a class="tool" href="#zahl"><span class="tool-ico"><svg class="ic"><use href="#i-hash"/></svg></span>Zahl</a>
       <a class="tool" href="#folge"><span class="tool-ico"><svg class="ic"><use href="#i-order"/></svg></span>Reihenfolge</a>
+      <a class="tool" href="#turnier"><span class="tool-ico"><svg class="ic"><use href="#i-trophy"/></svg></span>Turnier</a>
       <a class="tool" href="#laender"><span class="tool-ico"><svg class="ic"><use href="#i-globe"/></svg></span>Länder</a>
       <a class="tool" href="#ort"><span class="tool-ico"><svg class="ic"><use href="#i-pin"/></svg></span>Zufallsort</a>
     </nav>
@@ -684,6 +705,26 @@
   </div>
   <ol class="order-list" id="orderOut" aria-live="polite"></ol>
   <div class="team-actions" id="orderActions" hidden><button class="btn" id="orderShare"></button></div>
+</main>
+
+<!-- Turnier -->
+<main class="view" id="view-turnier" hidden>
+  <div class="card" id="cupSetup">
+    <label class="lbl" for="cupNames">Wer spielt mit? <span class="cnt" id="cupCnt"></span></label>
+    <textarea id="cupNames" rows="6" placeholder="Ein Name pro Zeile (oder mit Komma getrennt)"></textarea>
+    <div class="opt-tools flush"><button class="small-btn" id="cupLists"><svg class="ic"><use href="#i-list"/></svg> Listen</button></div>
+    <span class="lbl" style="margin-top:16px">Modus</span>
+    <div class="chip-row cup-mode" id="cupMode"></div>
+    <div class="hint" id="cupHint"></div>
+    <button class="go" id="cupGo"><svg class="ic"><use href="#i-trophy"/></svg> Turnier auslosen</button>
+  </div>
+  <div id="cupRun" hidden>
+    <div class="cup-win card" id="cupWin" role="status" hidden></div>
+    <div id="cupTable"></div>
+    <div id="cupGames"></div>
+    <div class="team-actions"><button class="btn" id="cupShare"></button><button class="btn" id="cupNew">Neues Turnier</button></div>
+    <div class="hint" id="cupAsk" style="text-align:center" hidden>Das laufende Turnier geht verloren. Nochmal tippen zum Beenden.</div>
+  </div>
 </main>
 
 <!-- Länder-Auswahl -->
@@ -1162,11 +1203,11 @@
   renderHistory();
 
   /* =====================================================================
-     Weitere Entscheidungshelfer: Würfel, Glücksrad, Wer zahlt?, Teams, Zahl, Reihenfolge, Länder, Zufallsort
+     Weitere Entscheidungshelfer: Würfel, Glücksrad, Wer zahlt?, Teams, Zahl, Reihenfolge, Turnier, Länder, Zufallsort
      ===================================================================== */
 
-  /* ---------- Navigation (#wuerfel, #rad, #zahlt, #teams, #zahl, #folge, #laender, #ort) ---------- */
-  const TOOLS = { wuerfel: 'Würfel', rad: 'Glücksrad', zahlt: 'Wer zahlt?', teams: 'Team-Auslosung', zahl: 'Zufallszahl', folge: 'Reihenfolge',
+  /* ---------- Navigation (#wuerfel, #rad, #zahlt, #teams, #zahl, #folge, #turnier, #laender, #ort) ---------- */
+  const TOOLS = { wuerfel: 'Würfel', rad: 'Glücksrad', zahlt: 'Wer zahlt?', teams: 'Team-Auslosung', zahl: 'Zufallszahl', folge: 'Reihenfolge', turnier: 'Turnier',
     laender: 'Länder-Auswahl', ort: 'Zufallsort' };
   const toolDlg = $('#toolDlg'), listDlg = $('#listDlg'), backBtn = $('#backBtn');
   let view = 'coin', fromHome = false;
@@ -1217,12 +1258,16 @@
   toolDlg.addEventListener('click', e => { if (e.target === toolDlg) toolDlg.close(); });
 
   /* ---------- Bearbeitbare Namensliste (Glücksrad, Wer zahlt?) ---------- */
-  function makeList(el, addBtn, store, def, { min, max, ph, change }) {
+  const WEIGHTS = [1, 2, 3, 5];
+  function makeList(el, addBtn, store, def, { min, max, ph, change, weights }) {
     const items = LS.get(store, def).slice(0, max);
     while (items.length < min) items.push('');
-    const persist = () => LS.set(store, items.map(s => (s || '').trim()));
+    // Gewichte (nur Glücksrad): eigener Schlüssel, damit das Listenformat gleich bleibt
+    const wt = weights ? [].concat(LS.get(store + '.w', [])).map(x => WEIGHTS.includes(x) ? x : 1) : [];
+    const persist = () => { LS.set(store, items.map(s => (s || '').trim())); if (weights) LS.set(store + '.w', items.map((_, i) => wt[i] || 1)); };
     const api = {
       rows: [],
+      weights: () => items.map((_, i) => wt[i] || 1),
       names: () => items.map((s, i) => (s || '').trim() || ph(i)),
       render(focusIdx, silent) {
         el.innerHTML = '';
@@ -1239,15 +1284,22 @@
           rm.setAttribute('aria-label', ph(i) + ' entfernen');
           rm.disabled = items.length <= min;
           rm.addEventListener('click', () => api.remove(i));
-          row.append(l, inp, rm); el.appendChild(row);
+          row.append(l, inp);
+          if (weights) {
+            const w = document.createElement('button'), n = wt[i] || 1; w.className = 'wt' + (n > 1 ? ' on' : ''); w.textContent = n + '×';
+            w.title = 'Chance: antippen für 1×, 2×, 3× oder 5×'; w.setAttribute('aria-label', `Chance von ${ph(i)}: ${n}-fach, ändern`);
+            w.addEventListener('click', () => { wt[i] = WEIGHTS[(WEIGHTS.indexOf(n) + 1) % WEIGHTS.length]; persist(); api.render(); el.children[i].querySelector('.wt').focus(); });
+            row.classList.add('has-wt'); row.append(w);
+          }
+          row.append(rm); el.appendChild(row);
           if (focusIdx === i) setTimeout(() => inp.focus(), 0);
           return row;
         });
         addBtn.disabled = items.length >= max;
         if (!silent) change?.();
       },
-      remove(i) { if (items.length <= min) return; items.splice(i, 1); api.render(); persist(); },
-      set(list) { items.splice(0, items.length, ...list.slice(0, max)); while (items.length < min) items.push(''); api.render(); persist(); },
+      remove(i) { if (items.length <= min) return; items.splice(i, 1); wt.splice(i, 1); api.render(); persist(); },
+      set(list) { wt.length = 0; items.splice(0, items.length, ...list.slice(0, max)); while (items.length < min) items.push(''); api.render(); persist(); },
       lock(on) { el.inert = on; addBtn.inert = on; }
     };
     addBtn.addEventListener('click', () => {
@@ -1384,7 +1436,7 @@
   /* ---------- 🎡 Glücksrad ---------- */
   const SVG = 'http://www.w3.org/2000/svg', wheel = $('#wheel');
   const wheelList = makeList($('#wheelList'), $('#wheelAdd'), 'mw.wheel', ['Pizza', 'Sushi', 'Döner', 'Pasta'],
-    { min: 2, max: 12, ph: i => 'Feld ' + (i + 1), change: () => drawWheel() });
+    { min: 2, max: 12, ph: i => 'Feld ' + (i + 1), change: () => drawWheel(), weights: true });
   listButton('#wheelLists', { get: () => wheelList.names(), set: l => wheelList.set(l) });
   let wheelRot = 0, wheelBusy = false;
 
@@ -1392,18 +1444,23 @@
   const segColor = (i, n) => (i === n - 1 && n > 1 && i % 6 === 0) ? 1 : i % 6;
   const polar = (deg, r) => { const a = deg * Math.PI / 180; return [Math.sin(a) * r, -Math.cos(a) * r]; };
 
+  // Startwinkel und Breite je Feld, nach Gewicht
+  function wheelArcs() {
+    const w = wheelList.weights(), sum = w.reduce((a, b) => a + b, 0); let from = 0;
+    return w.map(x => { const o = { from, seg: x / sum * 360, w: x, sum }; from += o.seg; return o; });
+  }
   function drawWheel() {
-    const nm = wheelList.names(), n = nm.length, seg = 360 / n, R = 96;
+    const nm = wheelList.names(), n = nm.length, A = wheelArcs(), R = 96;
     wheel.innerHTML = '';
     nm.forEach((name, i) => {
-      const [x0, y0] = polar(i * seg, R), [x1, y1] = polar((i + 1) * seg, R);
+      const { from, seg } = A[i], [x0, y0] = polar(from, R), [x1, y1] = polar(from + seg, R);
       const p = document.createElementNS(SVG, 'path');
       p.setAttribute('d', `M0,0 L${x0},${y0} A${R},${R} 0 ${seg > 180 ? 1 : 0} 1 ${x1},${y1} Z`);
       p.style.fill = col(segColor(i, n)); p.style.stroke = 'var(--card)'; p.style.strokeWidth = '1.5';
       const t = document.createElementNS(SVG, 'text');
-      t.setAttribute('transform', `rotate(${(i + 0.5) * seg - 90})`);
+      t.setAttribute('transform', `rotate(${from + seg / 2 - 90})`);
       t.setAttribute('x', 86); t.setAttribute('text-anchor', 'end');
-      t.style.fontSize = (n <= 4 ? 13 : n <= 8 ? 11 : 9) + 'px';
+      t.style.fontSize = (seg >= 90 ? 13 : seg >= 45 ? 11 : seg >= 24 ? 9 : 7) + 'px';
       t.textContent = name.length > 13 ? name.slice(0, 12) + '…' : name;
       wheel.append(p, t);
     });
@@ -1414,9 +1471,9 @@
 
   async function spinWheel() {
     if (wheelBusy) return; wheelBusy = true;
-    const nm = wheelList.names(), n = nm.length, seg = 360 / n;
-    const win = randomInt(n);
-    const target = (win + (100 + randomInt(801)) / 1000) * seg; // irgendwo im Gewinnerfeld, nicht auf der Kante
+    const nm = wheelList.names(), n = nm.length, A = wheelArcs();
+    let k = randomInt(A[0].sum), win = 0; while (k >= A[win].w) k -= A[win++].w; // Los aus allen Gewichten
+    const target = A[win].from + (100 + randomInt(801)) / 1000 * A[win].seg; // irgendwo im Gewinnerfeld, nicht auf der Kante
     const calm = reduceMotion(), dur = calm ? 700 : 4000 + randomInt(1501);
     wheelRot += 360 * (calm ? 0 : 5 + randomInt(3)) + ((((-target - wheelRot) % 360) + 360) % 360);
     wheelList.lock(true);
@@ -1440,7 +1497,7 @@
     if (view !== 'rad') return;
     showToolResult({
       emoji: '🎡', icon: 'wheel', label: 'Das Rad sagt', win: nm[win], color: segColor(win, n),
-      sub: `Feld ${win + 1} von ${n}`, again: spinWheel,
+      sub: A.some(a => a.w > 1) ? `Chance ${Math.round(A[win].w / A[win].sum * 100)} %` : `Feld ${win + 1} von ${n}`, again: spinWheel,
       extra: n > 2 ? { text: `„${nm[win]}“ aus dem Rad entfernen`, fn: () => wheelList.remove(win) } : null
     });
   }
@@ -1636,6 +1693,118 @@
   $('#orderShare').innerHTML = SHARE_LABEL;
   $('#orderShare').addEventListener('click', e => { if (order.last) shareText('Reihenfolge\n' + order.last.map((x, i) => `${i + 1}. ${x}`).join('\n'), e.currentTarget); });
   orderHint(); renderOrder(Array.isArray(order.last) ? order.last : null);
+
+  /* ---------- Turnier: K.-o.-Baum oder jeder gegen jeden ----------
+     cup.run = { mode, players, res }: res['runde-spiel'] = 0 | 1 (Sieger links/rechts) oder 'x' (Unentschieden, nur Liga) */
+  const cup = Object.assign({ names: '', mode: 'ko', run: null }, LS.get('mw.turnier', {}));
+  const saveCup = () => LS.set('mw.turnier', cup);
+  const CUP_MODES = { ko: 'K.-o.-System', liga: 'Jeder gegen jeden' }, CUP_MAX = { ko: 64, liga: 16 };
+  const cupNames = $('#cupNames');
+  if (!CUP_MODES[cup.mode]) cup.mode = 'ko';
+  if (cup.run && !(CUP_MODES[cup.run.mode] && Array.isArray(cup.run.players) && cup.run.players.length > 1 && cup.run.res)) cup.run = null;
+  const cupItems = () => cupNames.value.split(/[\n,;]+/).map(s => s.trim().slice(0, 40)).filter(Boolean);
+  function cupHint() {
+    const n = cupItems().length, max = CUP_MAX[cup.mode], ok = n >= 2 && n <= max;
+    $('#cupCnt').textContent = n ? `(${n})` : ''; $('#cupGo').disabled = !ok;
+    $('#cupHint').textContent = n > max ? `Höchstens ${max} Teilnehmer in diesem Modus` : n < 2 ? 'Mindestens zwei Namen eintragen'
+      : cup.mode === 'ko' ? `${n - 1} ${n === 2 ? 'Spiel' : 'Spiele'}, wer verliert, ist raus` : `${n * (n - 1) / 2} ${n === 2 ? 'Spiel' : 'Spiele'}, Sieg 3 Punkte, Unentschieden 1 Punkt`;
+  }
+  // K.-o.: erste Runde auf die nächste Zweierpotenz, Freilose stehen allein
+  function koTree({ players, res }) {
+    let half = 1; while (half * 2 < players.length) half *= 2;
+    const first = Array.from({ length: half }, (_, i) => [i, null]); let k = half;
+    // Zweite Plätze gleichmäßig verteilen, damit nicht alle Freilose auf einer Seite landen
+    const extra = players.length - half;
+    first.forEach((g, i) => { if (Math.floor((i + 1) * extra / half) > Math.floor(i * extra / half)) g[1] = k++; });
+    const rounds = [first];
+    const winner = (r, i) => { const [a, b] = rounds[r][i]; if (r === 0 && b === null) return a; const w = res[r + '-' + i]; return a != null && b != null && (w === 0 || w === 1) ? [a, b][w] : null; };
+    while (rounds[rounds.length - 1].length > 1) {
+      const r = rounds.length - 1;
+      rounds.push(Array.from({ length: rounds[r].length / 2 }, (_, i) => [winner(r, 2 * i), winner(r, 2 * i + 1)]));
+    }
+    return { rounds, champ: winner(rounds.length - 1, 0) };
+  }
+  // Liga: Kreisverfahren, jede Runde spielt jeder höchstens einmal
+  function ligaRounds(n) {
+    const c = [...Array(n).keys()]; if (n % 2) c.push(null);
+    return Array.from({ length: c.length - 1 }, (_, r) => {
+      const g = []; for (let i = 0; i < c.length / 2; i++) { const a = c[i], b = c[c.length - 1 - i]; if (a !== null && b !== null) g.push(r % 2 ? [b, a] : [a, b]); }
+      c.splice(1, 0, c.pop()); return g;
+    });
+  }
+  function ligaTable(run, rounds) {
+    const T = run.players.map((name, i) => ({ i, name, s: 0, u: 0, n: 0, p: 0 })); let open = 0;
+    rounds.forEach((gs, r) => gs.forEach(([a, b], i) => {
+      const w = run.res[r + '-' + i];
+      if (w === 'x') { T[a].u++; T[b].u++; T[a].p++; T[b].p++; }
+      else if (w === 0 || w === 1) { const [v, l] = w ? [b, a] : [a, b]; T[v].s++; T[v].p += 3; T[l].n++; } else open++;
+    }));
+    T.sort((a, b) => b.p - a.p || b.s - a.s || a.i - b.i);
+    T.forEach((x, k) => { x.rank = k && T[k - 1].p === x.p && T[k - 1].s === x.s ? T[k - 1].rank : k + 1; });
+    return { T, open };
+  }
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  function renderCup() {
+    const run = cup.run; $('#cupSetup').hidden = !!run; $('#cupRun').hidden = !run; $('#cupAsk').hidden = true;
+    if (!run) return;
+    const ko = run.mode === 'ko', tree = ko ? koTree(run) : null, rounds = ko ? tree.rounds : ligaRounds(run.players.length);
+    const box = $('#cupGames'), tab = $('#cupTable'); box.innerHTML = tab.innerHTML = '';
+    let winners = tree && tree.champ !== null ? [run.players[tree.champ]] : [];
+    if (!ko) {
+      const { T, open } = ligaTable(run, rounds); if (!open) winners = T.filter(x => x.rank === 1).map(x => x.name);
+      const c = el('div', 'card'), t = el('table', 'cup-tab'), h = el('tr');
+      [['', 'Platz'], ['Name'], ['S', 'Siege'], ['U', 'Unentschieden'], ['N', 'Niederlagen'], ['Punkte']].forEach(([x, l]) => { const th = el('th', '', x); th.scope = 'col'; if (l) { th.title = l; th.setAttribute('aria-label', l); } h.append(th); });
+      t.append(h); T.forEach(x => { const tr = el('tr'); [x.rank, x.name, x.s, x.u, x.n, x.p].forEach(v => tr.append(el('td', '', v))); t.append(tr); });
+      c.append(t); tab.append(c);
+    }
+    $('#cupWin').hidden = !winners.length;
+    if (winners.length) { $('#cupWin').innerHTML = ico('trophy'); $('#cupWin').append(winners.join(' und ') + (winners.length > 1 ? ' gewinnen gemeinsam' : ' gewinnt')); }
+    rounds.forEach((gs, r) => {
+      const left = rounds.length - 1 - r;
+      box.append(el('h2', 'round', !ko ? 'Runde ' + (r + 1) : ['Finale', 'Halbfinale', 'Viertelfinale', 'Achtelfinale'][left] || 'Runde ' + (r + 1)));
+      gs.forEach((pair, i) => {
+        const key = r + '-' + i, w = run.res[key], row = el('div', 'game'), bye = ko && r === 0 && pair[1] === null, ready = pair[0] != null && pair[1] != null;
+        const side = s => {
+          const b = el('button', ready && (w === 0 || w === 1) ? (w === s ? 'won' : 'lost') : '', pair[s] != null ? run.players[pair[s]] : bye ? 'Freilos' : 'offen');
+          b.disabled = !ready; b.dataset.key = key; b.dataset.side = s; b.setAttribute('aria-pressed', ready && w === s); return b;
+        };
+        let mid;
+        if (ko) mid = el('span', 'mid', 'vs');
+        else { mid = el('button', 'mid' + (w === 'x' ? ' won' : ''), '='); mid.dataset.key = key; mid.dataset.side = 'x'; mid.title = 'Unentschieden'; mid.setAttribute('aria-label', 'Unentschieden'); mid.setAttribute('aria-pressed', w === 'x'); }
+        row.append(side(0), mid, side(1)); box.append(row);
+      });
+    });
+    return winners.length;
+  }
+  $('#cupGames').addEventListener('click', e => {
+    const b = e.target.closest('button[data-key]'); if (!b) return;
+    const { key, side } = b.dataset, res = cup.run.res, v = side === 'x' ? 'x' : +side, had = !$('#cupWin').hidden;
+    if (res[key] === v) delete res[key]; else res[key] = v;
+    if (cup.run.mode === 'ko') { let [r, i] = key.split('-').map(Number); while (r < 7) { r++; i >>= 1; delete res[r + '-' + i]; } } // spätere Runden hängen davon ab
+    saveCup(); const won = renderCup();
+    $(`#cupGames [data-key="${key}"][data-side="${side}"]`)?.focus({ preventScroll: true });
+    if (won && !had) { $('#cupWin').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }); if (navigator.vibrate) navigator.vibrate([40, 60, 90]); }
+  });
+  $('#cupGo').addEventListener('click', () => { cup.run = { mode: cup.mode, players: shuffle(cupItems()), res: {} }; saveCup(); renderCup(); scrollTo(0, 0); });
+  $('#cupNew').addEventListener('click', () => {
+    if ($('#cupWin').hidden && Object.keys(cup.run.res).length && $('#cupAsk').hidden) { $('#cupAsk').hidden = false; return; }
+    cup.run = null; saveCup(); renderCup(); scrollTo(0, 0);
+  });
+  chips($('#cupMode'), Object.keys(CUP_MODES), k => CUP_MODES[k], cup.mode, k => { cup.mode = k; saveCup(); cupHint(); });
+  cupNames.value = cup.names;
+  cupNames.addEventListener('input', () => { cup.names = cupNames.value; saveCup(); cupHint(); });
+  listButton('#cupLists', { get: cupItems, set: l => { cupNames.value = cup.names = l.join('\n'); saveCup(); cupHint(); } });
+  $('#cupShare').innerHTML = SHARE_LABEL;
+  $('#cupShare').addEventListener('click', e => {
+    const run = cup.run, ko = run.mode === 'ko', rounds = ko ? koTree(run).rounds : ligaRounds(run.players.length), out = ['Turnier · ' + CUP_MODES[run.mode]];
+    if (!$('#cupWin').hidden) out.push($('#cupWin').textContent.trim());
+    if (!ko) ligaTable(run, rounds).T.forEach(x => out.push(`${x.rank}. ${x.name}: ${x.p} Punkte`));
+    rounds.forEach((gs, r) => { out.push('', ko && r === rounds.length - 1 ? 'Finale' : 'Runde ' + (r + 1)); gs.forEach(([a, b], i) => {
+      const w = run.res[r + '-' + i], n = k => k == null ? (ko && r === 0 ? 'Freilos' : 'offen') : run.players[k];
+      out.push(`${n(a)} – ${n(b)}` + (w === 'x' ? ': unentschieden' : w === 0 || w === 1 ? `: ${n([a, b][w])}` : '')); }); });
+    shareText(out.join('\n'), e.currentTarget);
+  });
+  cupHint(); renderCup();
 
   /* ---------- 🌍 Länder (193 UN-Mitglieder + Vatikanstadt, Palästina, Kosovo, Taiwan) ---------- */
   // Kürzel Name Erdteil – E Europa, A Asien, F Afrika, N Nord- und Mittelamerika, S Südamerika, O Ozeanien

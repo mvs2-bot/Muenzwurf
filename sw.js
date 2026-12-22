@@ -2,7 +2,7 @@
 // Bei jeder Änderung an gecachten Dateien die Cache-Version erhöhen, neue Dateien in ASSETS aufnehmen.
 // Alle mvs2-Apps teilen sich den Cache-Speicher dieser Adresse: nur eigene alte Versionen (PREFIX) löschen.
 const PREFIX = 'muenzwurf-';
-const CACHE = 'muenzwurf-v16';
+const CACHE = 'muenzwurf-v17';
 const ASSETS = ['./', './index.html', '/shared/ios-nav.js', './manifest.json', './icon.svg',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './grenzen.json'];
 const NET_TIMEOUT = 3000; // so lange auf das Netz warten, danach die gespeicherte Seite zeigen

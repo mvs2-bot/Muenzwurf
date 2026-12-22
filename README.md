@@ -19,15 +19,16 @@ Die Seite wirft eine Münze beliebig oft und zeigt das Ergebnis einzeln und gesa
 
 ## Weitere Entscheidungshelfer
 
-Die Startseite bleibt der Münzwurf. Darunter führen acht Kacheln zu weiteren Werkzeugen
+Die Startseite bleibt der Münzwurf. Darunter führen neun Kacheln zu weiteren Werkzeugen
 (Zurück über den ‹-Button oben links oder die Zurück-Geste):
 
 - 🎲 **Würfel** (`#wuerfel`): 1–6 Würfel, W4/W6/W8/W10/W12/W20, Summe und die letzten 10 Würfe
-- 🎡 **Glücksrad** (`#rad`): 2–12 eigene Felder, Gewinner auf Wunsch aus dem Rad entfernen
+- 🎡 **Glücksrad** (`#rad`): 2–12 eigene Felder, je Feld eine Chance von 1× bis 5×, Gewinner auf Wunsch aus dem Rad entfernen
 - 💸 **Wer zahlt?** (`#zahlt`): 2–12 Personen, die Markierung springt und bleibt beim Zahler stehen
 - 👥 **Team-Auslosung** (`#teams`): Namen einfügen (pro Zeile oder mit Komma), 2–6 Teams, Ergebnis kopieren
 - 🔢 **Zufallszahl** (`#zahl`): 1–10 Zahlen aus einem frei wählbaren Bereich, auf Wunsch ohne Doppelte
 - 📋 **Reihenfolge** (`#folge`): Namen oder Dinge in eine zufällige Reihenfolge bringen, z. B. wer anfängt
+- 🏆 **Turnier** (`#turnier`): K.-o.-Baum (2–64, mit Freilosen) oder jeder gegen jeden (2–16, mit Tabelle); Sieger antippen, Stand bleibt gespeichert
 - 🌍 **Länder-Auswahl** (`#laender`): 1–197 Länder ohne Doppelte auslosen, auf Wunsch nur aus einem Erdteil.
   Grundlage sind 197 Länder: die 193 UN-Mitglieder plus Vatikanstadt, Palästina, Kosovo und Taiwan.
   Ein Land antippen führt direkt zum Zufallsort in diesem Land.
