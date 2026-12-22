@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
-  // Theme früh setzen (kein Aufblitzen). Standard ist hell, dunkel nur nach eigener Wahl.
+  // Theme früh setzen (kein Aufblitzen). Ohne eigene Wahl folgt die Seite dem Gerät.
   // Theme gemeinsam mit allen mvs2-Apps (overall-theme); alter Schlüssel mw.theme wird einmalig übernommen.
   try {
     let t = localStorage.getItem('overall-theme');
@@ -20,6 +20,7 @@
       if (!t && (v === 'dark' || v === 'light')) localStorage.setItem('overall-theme', t = v);
       localStorage.removeItem('mw.theme');
     }
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     if (t === 'dark') { document.documentElement.dataset.theme = 'dark'; document.querySelector('meta[name=theme-color]').content = '#000000'; }
   } catch (e) {}
 </script>
@@ -871,10 +872,20 @@
     $('#themeBtn .swap-ic').classList.toggle('on', isDark());
     document.querySelector('meta[name=theme-color]').content = isDark() ? '#000000' : '#f2f2f7';
   }
+  function setTheme(t) {
+    if (t === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+    themeIcon();
+  }
   $('#themeBtn').addEventListener('click', () => {
     const t = isDark() ? 'light' : 'dark';
-    if (t === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
-    try { localStorage.setItem('overall-theme', t); } catch (e) {} themeIcon();
+    try { localStorage.setItem('overall-theme', t); } catch (e) {}
+    setTheme(t);
+  });
+  // Wechsel in einem anderen Tab bzw. am Gerät (solange nichts gewählt ist) übernehmen
+  window.addEventListener('storage', e => { if (e.key === 'overall-theme' && e.newValue) setTheme(e.newValue); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    let own = null; try { own = localStorage.getItem('overall-theme'); } catch (err) {}
+    if (!own) setTheme(e.matches ? 'dark' : 'light');
   });
   $('#themeBtn').innerHTML = swapIco('moon', 'sun');
   themeIcon();

@@ -43,7 +43,7 @@ lesen (siehe `normEntry()`).
 - Optionen A–F: `--c0` … `--c5` (Apple-Systemfarben, kontrastsicher), Text darauf `--on-c`.
 - Münze: `--coin1..3`, `--coin-ink`. Radien `--radius` 18px, `--radius-s` 12px; `--shadow`, `--shadow-pop`.
 - Symbole: Linien-SVGs aus dem Sprite (`<use href="#i-…">`), **keine Emojis** in der UI.
-- Neue Farben nur als Token, immer hell **und** dunkel definieren. Standard-Theme ist hell.
+- Neue Farben nur als Token, immer hell **und** dunkel definieren. Ohne eigene Wahl folgt das Theme dem Gerät.
 - Bewusst eine Spalte auf allen Geräten (600 px, ab 1600 px 680 px, Schrift 15 px); Hover nur `(hover: hover) and (pointer: fine)`, Touch-Block `(pointer: coarse)` (≥ 44 px) vor `prefers-reduced-motion`.
 
 ## Service Worker
